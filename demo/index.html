@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ProcessLab - CPU Scheduling Visualizer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="theme-dark">
+  <div class="app-shell">
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-title">ProcessLab</div>
+        <div class="brand-sub">Windows C11 Edition</div>
+      </div>
+      <nav class="nav-list" id="navList" aria-label="Workspace navigation"></nav>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-area">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="breadcrumb" id="breadcrumb">Workspace  &gt;  Dashboard</div>
+        <div class="topbar-actions">
+          <button type="button" class="win-btn" id="btnTheme">Light Theme</button>
+          <button type="button" class="win-btn" id="btnQuickStart">Quick Start</button>
+        </div>
+      </header>
+
+      <!-- Workspace Content -->
+      <main class="content" id="content">
+        <!-- Dashboard -->
+        <section class="page" id="page-dashboard">
+          <div class="page-kicker">OVERVIEW / LIVE WORKSPACE</div>
+          <h1 class="page-title">CPU Scheduling Visualizer</h1>
+
+          <div class="kpi-grid" id="kpiGrid"></div>
+
+          <div class="section-heading">SCHEDULING TOOLKIT -- Four ways to schedule</div>
+          <div class="algo-card-grid" id="dashAlgoGrid"></div>
+
+          <div class="card history-card">
+            <div class="card-heading">RECENT SIMULATION RUNS</div>
+            <div class="history-list" id="historyList"></div>
+          </div>
+        </section>
+
+        <!-- Process Manager -->
+        <section class="page" id="page-processes" hidden>
+          <div class="page-kicker">WORKLOAD / PROCESS INPUT</div>
+          <h1 class="page-title">Process Manager</h1>
+
+          <div class="card pm-panel">
+            <div class="pm-summary" id="pmSummary"></div>
+            <div class="pm-form-row">
+              <div class="field field-pid">
+                <label for="editPid">Process ID</label>
+                <input type="text" class="win-edit" id="editPid" value="P5" maxlength="63" />
+              </div>
+              <div class="field field-num">
+                <label for="editArr">Arrival</label>
+                <input type="text" class="win-edit" id="editArr" value="0" />
+              </div>
+              <div class="field field-num">
+                <label for="editBurst">Burst</label>
+                <input type="text" class="win-edit" id="editBurst" value="3" />
+              </div>
+              <div class="field field-num">
+                <label for="editPrio">Priority</label>
+                <input type="text" class="win-edit" id="editPrio" value="1" />
+              </div>
+              <div class="pm-inline-btns">
+                <button type="button" class="win-btn pm-btn-add" id="btnAddProc">Add</button>
+                <button type="button" class="win-btn pm-btn-upd" id="btnUpdProc">Update</button>
+                <button type="button" class="win-btn pm-btn-del" id="btnDelProc">Delete</button>
+              </div>
+            </div>
+            <div class="pm-action-row">
+              <button type="button" class="win-btn pm-btn-sample" id="btnSample">Load Sample</button>
+              <button type="button" class="win-btn pm-btn-clear" id="btnClear">Clear All</button>
+              <button type="button" class="win-btn pm-btn-import" id="btnImportCsv">Import CSV</button>
+              <input type="file" id="csvFileInput" accept=".csv,text/csv" hidden />
+            </div>
+          </div>
+
+          <div class="listview-wrap lv-processes">
+            <table class="win-listview" id="tableProcs">
+              <thead>
+                <tr>
+                  <th style="width:130px">Process ID</th>
+                  <th style="width:140px">Arrival Time</th>
+                  <th style="width:140px">Burst Time</th>
+                  <th style="width:140px">Priority</th>
+                  <th class="col-spacer"></th>
+                </tr>
+              </thead>
+              <tbody id="tbodyProcs"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Run Simulation -->
+        <section class="page" id="page-simulation" hidden>
+          <div class="page-kicker">SIMULATION / EXECUTION LAB</div>
+          <h1 class="page-title">Run Simulation</h1>
+
+          <div class="card sim-cfg-card">
+            <div class="sim-cfg-left">
+              <div class="sim-cfg-group">
+                <div class="card-sub-label">01 -- SCHEDULING POLICY</div>
+                <div class="algo-btn-row" id="simAlgoBtns"></div>
+              </div>
+              <div class="sim-cfg-group" id="rrQuantumGroup" hidden>
+                <div class="card-sub-label">Time Quantum</div>
+                <div class="quantum-row">
+                  <button type="button" class="win-btn btn-q-step" id="btnQDec">-</button>
+                  <input type="text" class="win-edit edit-quantum" id="editQuantum" value="2" />
+                  <button type="button" class="win-btn btn-q-step" id="btnQInc">+</button>
+                </div>
+              </div>
+              <div class="sim-cfg-group" id="prioDirGroup" hidden>
+                <div class="card-sub-label">Priority Direction</div>
+                <button type="button" class="win-btn btn-prio-dir" id="btnPrioDir">Rule: Smaller # First</button>
+              </div>
+            </div>
+            <div class="sim-cfg-right">
+              <button type="button" class="win-btn btn-run-log" id="btnRunLog">Run &amp; Play</button>
+            </div>
+          </div>
+
+          <div class="card sim-live-card">
+            <div class="card-sub-label">02 -- LIVE EXECUTION &amp; QUEUES</div>
+            <div class="live-status-row">
+              <div class="cpu-badge" id="cpuBadge">
+                <div class="cpu-state" id="cpuState">CPU IDLE</div>
+                <div class="cpu-pid" id="cpuPid">IDLE</div>
+                <div class="cpu-sub" id="cpuSub">Waiting for work</div>
+              </div>
+              <div class="queue-summary">
+                <div class="queue-line" id="queueNew">New: (none)</div>
+                <div class="queue-line" id="queueReady">Ready Q: (empty)</div>
+                <div class="queue-line" id="queueDone">Terminated: (none)</div>
+              </div>
+            </div>
+            <div class="playback-row">
+              <button type="button" class="win-btn btn-pb-reset" data-action="reset">Reset</button>
+              <button type="button" class="win-btn btn-pb-play" data-action="play">Play</button>
+              <button type="button" class="win-btn btn-pb-step" data-action="step">Step +1</button>
+              <button type="button" class="win-btn btn-pb-speed" data-action="speed">Speed: 1x</button>
+              <div class="scrub-wrap">
+                <div class="scrub-label" id="simScrubLabel">T = 0 / 0 u</div>
+                <div class="scrub-track" id="simScrubTrack" role="slider" aria-label="Simulation timeline" tabindex="0">
+                  <div class="scrub-fill" id="simScrubFill"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="results-bar">
+            <div class="results-summary" id="resultsSummary"></div>
+            <div class="results-actions">
+              <button type="button" class="win-btn btn-open-gantt" id="btnOpenGantt">Open Gantt</button>
+              <button type="button" class="win-btn btn-exp-csv" id="btnExportCsv">Export CSV</button>
+              <button type="button" class="win-btn btn-exp-html" id="btnExportHtml">Report HTML</button>
+            </div>
+          </div>
+
+          <div class="listview-wrap lv-results">
+            <table class="win-listview" id="tableResults">
+              <thead>
+                <tr>
+                  <th style="width:80px">PID</th>
+                  <th style="width:80px">Arrival</th>
+                  <th style="width:80px">Burst</th>
+                  <th style="width:95px">Completion</th>
+                  <th style="width:95px">Turnaround</th>
+                  <th style="width:85px">Waiting</th>
+                  <th style="width:85px">Response</th>
+                  <th style="width:80px">Priority</th>
+                  <th class="col-spacer"></th>
+                </tr>
+              </thead>
+              <tbody id="tbodyResults"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Gantt Chart -->
+        <section class="page" id="page-gantt" hidden>
+          <div class="page-kicker">VISUALIZATION / EXECUTION TIMELINE</div>
+          <h1 class="page-title">Gantt Chart</h1>
+
+          <div class="card gantt-card">
+            <div class="gantt-hdr" id="ganttHeader"></div>
+            <div class="gantt-chart-area" id="ganttChartArea"></div>
+            <div class="playback-row gantt-pb">
+              <button type="button" class="win-btn btn-pb-reset" data-action="reset">Reset</button>
+              <button type="button" class="win-btn btn-pb-play" data-action="play">Play</button>
+              <button type="button" class="win-btn btn-pb-step" data-action="step">Step +1</button>
+              <button type="button" class="win-btn btn-pb-speed" data-action="speed">Speed: 1x</button>
+              <div class="scrub-wrap">
+                <div class="scrub-label" id="ganttScrubLabel">T = 0 / 0 u</div>
+                <div class="scrub-track" id="ganttScrubTrack" role="slider" aria-label="Gantt timeline" tabindex="0">
+                  <div class="scrub-fill" id="ganttScrubFill"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="page-kicker dispatch-label">DISPATCH SEQUENCE</div>
+
+          <div class="listview-wrap lv-dispatch">
+            <table class="win-listview" id="tableDispatch">
+              <thead>
+                <tr>
+                  <th style="width:60px">#</th>
+                  <th style="width:160px">Segment</th>
+                  <th style="width:120px">Start</th>
+                  <th style="width:120px">End</th>
+                  <th style="width:120px">Duration</th>
+                  <th class="col-spacer"></th>
+                </tr>
+              </thead>
+              <tbody id="tbodyDispatch"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Comparison -->
+        <section class="page" id="page-comparison" hidden>
+          <div class="page-kicker">ANALYSIS / SIDE-BY-SIDE</div>
+          <h1 class="page-title">Algorithm Comparison</h1>
+
+          <div class="comparison-grid" id="comparisonGrid"></div>
+        </section>
+
+        <!-- Learn -->
+        <section class="page" id="page-learn" hidden>
+          <div class="page-kicker">KNOWLEDGE BASE / OS FUNDAMENTALS</div>
+          <h1 class="page-title">Learn the Algorithms</h1>
+
+          <div class="learn-tabs">
+            <button type="button" class="win-btn btn-learn-algos" id="btnLearnAlgos">4 Algorithms &amp; Formulas</button>
+            <button type="button" class="win-btn btn-learn-glossary" id="btnLearnGlossary">Scheduling Glossary</button>
+          </div>
+
+          <div id="learnBody"></div>
+        </section>
+
+        <!-- About -->
+        <section class="page" id="page-about" hidden>
+          <div class="page-kicker">PROJECT / DOCUMENTATION</div>
+          <h1 class="page-title">About ProcessLab (Native Windows C Edition)</h1>
+
+          <div class="card about-hero">
+            <div class="card-heading">Visualize the invisible work of the CPU scheduler.</div>
+            <p class="about-hero-text">
+              CPU Scheduling Visualizer is a native Windows desktop program written in ISO C11 and the Win32 API.
+              Build custom workloads, step through real-time scheduling execution, inspect Gantt timelines,
+              compare all four algorithms side by side, and export CSV or printable HTML reports.
+            </p>
+          </div>
+
+          <div class="about-grid">
+            <div class="card about-col">
+              <div class="card-heading" style="color: rgb(139, 124, 255)">01. Objectives</div>
+              <div class="about-col-body">- Implement 4 classic CPU scheduling policies accurately.
+- Compute per-process &amp; aggregate metrics.
+- Compare strategies on a shared workload.</div>
+            </div>
+            <div class="card about-col">
+              <div class="card-heading" style="color: rgb(79, 209, 223)">02. Scope</div>
+              <div class="about-col-body">- FCFS, non-preemptive SJF, Round Robin, and Priority.
+- Arrival times, idle gaps, time quantum, priority rules.
+- Live playback, Gantt chart, CSV &amp; HTML exports.</div>
+            </div>
+            <div class="card about-col">
+              <div class="card-heading" style="color: rgb(87, 154, 255)">03. Under the Hood</div>
+              <div class="about-col-body">- scheduler.c / scheduler.h: Pure C11 engine.
+- main.c: Native Win32 GUI + GDI double-buffered charts.
+- test_scheduler.c: Automated unit test suite.</div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="scheduler.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
