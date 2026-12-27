@@ -11,7 +11,7 @@
 
 <br />
 
-<img src="photos%20for%20readme/WhatsApp%20Image%202026-12-18%20at%2012.08.44.jpeg" alt="ProcessLab Dashboard Overview" width="100%" />
+<img src="assets/WhatsApp%20Image%202026-12-18%20at%2012.08.44.jpeg" alt="ProcessLab Dashboard Overview" width="100%" />
 
 </div>
 
@@ -58,37 +58,37 @@ Build custom process workloads, step through execution over time, inspect live C
 ### 1. Dashboard — Live Workspace Overview
 Displays real-time KPI cards (`Total Processes`, `Avg. Waiting`, `Avg. Turnaround`, `CPU Utilization`, `Throughput`), quick-launch cards for all four scheduling algorithms, and recent simulation run history.
 
-![Dashboard](photos%20for%20readme/WhatsApp%20Image%202026-12-18%20at%2012.08.44.jpeg)
+![Dashboard](assets/WhatsApp%20Image%202026-12-18%20at%2012.08.44.jpeg)
 
 ### 2. Process Manager — Workload Input
 Create and modify your process dataset with inline fields for `Process ID`, `Arrival`, `Burst`, and `Priority`, plus one-click sample loading, clearing, and CSV import. Clicking any row populates the input fields for quick editing.
 
-![Process Manager](photos%20for%20readme/WhatsApp%20Image%202026-12-18%20at%2012.09.20.jpeg)
+![Process Manager](assets/WhatsApp%20Image%202026-12-18%20at%2012.09.20.jpeg)
 
 ### 3. Run Simulation — Execution Lab
 Configure the active scheduling policy, Round Robin quantum, or Priority direction, scrub through live execution with playback controls, inspect queue states, and export results to CSV or HTML.
 
-![Run Simulation](photos%20for%20readme/WhatsApp%20Image%202026-12-18%20at%2012.09.54.jpeg)
+![Run Simulation](assets/WhatsApp%20Image%202026-12-18%20at%2012.09.54.jpeg)
 
 ### 4. Gantt Chart — Execution Timeline
 Visualize every CPU allocation and idle period proportionally with timestamps, context switch totals, playback controls, and a detailed dispatch sequence table below.
 
-![Gantt Chart](photos%20for%20readme/WhatsApp%20Image%202026-12-18%20at%2012.10.40.jpeg)
+![Gantt Chart](assets/WhatsApp%20Image%202026-12-18%20at%2012.10.40.jpeg)
 
 ### 5. Algorithm Comparison — Side-by-Side Analysis
 Compare all four policies across five performance metrics on the shared workload, with the best value highlighted in green on each bar chart alongside a trade-off summary.
 
-![Algorithm Comparison](photos%20for%20readme/WhatsApp%20Image%202026-12-18%20at%2012.11.25.jpeg)
+![Algorithm Comparison](assets/WhatsApp%20Image%202026-12-18%20at%2012.11.25.jpeg)
 
 ### 6. Learn the Algorithms — Fundamentals & Glossary
 Switch between concise guides for all four algorithms (with key formulas pinned below) and a 10-term CPU scheduling glossary.
 
-![Learn the Algorithms](photos%20for%20readme/WhatsApp%20Image%202026-12-18%20at%2012.12.13.jpeg)
+![Learn the Algorithms](assets/WhatsApp%20Image%202026-12-18%20at%2012.12.13.jpeg)
 
 ### 7. About — Project Documentation
 Summarizes objectives, scope, and the native C11 / Win32 architecture.
 
-![About ProcessLab](photos%20for%20readme/WhatsApp%20Image%202026-12-18%20at%2012.12.47.jpeg)
+![About ProcessLab](assets/WhatsApp%20Image%202026-12-18%20at%2012.12.47.jpeg)
 
 ---
 
@@ -124,7 +124,7 @@ CPU-SCHEDULING/
 ├── scheduler.c             # FCFS, SJF, RR, Priority implementations, ready-queue snapshot & I/O
 ├── test_scheduler.c        # Automated unit and integration test suite
 ├── Makefile                # MinGW GCC build & test targets
-├── photos for readme/      # Application screenshots referenced by this README
+├── assets/                 # Application screenshots referenced by this README
 └── README.md               # Project documentation
 ```
 
@@ -221,10 +221,10 @@ P4,5,4,2
 
 ## Notes for GitHub
 
-Remember to stage and commit the `photos for readme/` directory along with the updated `README.md` so all embedded screenshots render on GitHub:
+Remember to stage and commit the `assets/` directory along with the updated `README.md` so all embedded screenshots render on GitHub:
 
 ```sh
-git add README.md "photos for readme"
+git add README.md assets
 git commit -m "docs: add professional README with application screenshots"
 git push origin main
 ```
